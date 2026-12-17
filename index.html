@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>2026 年冲浪测试 · 精选百大热点关键词认知</title>
+  <style>
+*{box-sizing:border-box}
+:root{
+  --paper:#f4f1e9;--card:#fcfaf5;--ink:#131313;--text:#5d5a54;--line:#dedad0;
+  --green:#10342b;--inverse:white;--red:#890e18;--wash:#e8e9de;--track:#e5e0d3;
+  --shadow:0 12px 25px -18px #3c30194a;--header:72px;
+  font-family:Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  color-scheme:light;scroll-padding-top:calc(var(--header) + 10px);scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;font-synthesis:weight
+}
+:root.dark{
+  color-scheme:dark;--paper:#181917;--ink:#faf6ec;--text:#c0bdb4;--line:#3d4039;--card:#242623;
+  --green:#a4dbc1;--inverse:#112820;--red:#ffa198;--track:#3b4039;--wash:#313e34;--shadow:0 12px 24px -16px #0009
+}
+body,h1,h2,h3,p,ul{margin:0}
+body{background:var(--paper);color:var(--ink);line-height:1.55;transition:background-color .25s,color .25s}
+button,a{font:inherit;color:inherit;background:none;border:0;text-decoration:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1:focus{outline:none}
+h1,h2,h3,strong{line-height:1.23;font-weight:900;letter-spacing:-.04em}
+h2{font-size:clamp(26px,3vw,40px)}
+h3{font-size:20px}
+em{font-style:normal;color:var(--red)}
+p{color:var(--text);line-height:1.72;overflow-wrap:anywhere}
+svg{display:block;width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.defs,[hidden]{display:none!important}
+.wrap,.narrow{width:calc(100% - 96px);max-width:1160px;margin:auto}
+.narrow{max-width:800px}
+.pill,.go{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--green);color:var(--inverse);font-size:15px;font-weight:650;transition:transform .2s,box-shadow .2s}
+.pill{padding:0 23px;min-height:46px;border-radius:32px}
+.pill:active,.choice:active,.option:active{transform:scale(.977)}
+.mast{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.mast-inner{height:var(--header);max-width:1490px;display:flex;align-items:center;margin:auto;padding:0 clamp(24px,3vw,52px);gap:30px}
+.logo{font-size:26px;font-weight:750;letter-spacing:-.04em;line-height:1;display:flex;white-space:nowrap;margin-right:auto;min-height:44px;align-items:center}
+.logo b{color:var(--green);font-weight:1000;letter-spacing:-.055em;margin-right:4px}
+#nav{display:flex;gap:clamp(22px,3vw,46px);align-items:center;font-size:15px;font-weight:500;color:var(--text)}
+#nav>*{transition:color .2s}
+#nav>*:hover{color:var(--red)}
+.theme{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--text)}
+.theme:hover{background:var(--wash)}
+.nav-start{margin-left:auto}
+.menu,.leave,body:not([data-view="home"]) :is(#nav,.nav-start,.menu){display:none}
+body:not([data-view="home"]) .leave{display:flex;background:transparent;color:var(--green);border:1.5px solid var(--green)}
+/* First screen */
+.hero{display:grid;grid-template-columns:46% 1fr;gap:6%;align-items:center;min-height:calc(100svh - var(--header));padding:54px 0 66px}
+.intro h1,.intro p,.choices,.benefits,.preview{animation:appear .55s both cubic-bezier(.16,.76,.32,1)}
+.intro h1{font-size:clamp(42px,4.35vw,59px);line-height:1.09;letter-spacing:-.05em}
+.intro p{font-size:clamp(16px,1.35vw,18px);margin:18px 0 27px;line-height:1.6;animation-delay:.07s}
+.choices{display:grid;gap:10px;animation-delay:.13s}
+.choice{background:var(--card);border-radius:11px;border:1px solid var(--line);padding:14px 17px 14px 20px;display:grid;grid-template-columns:1fr 126px 36px;align-items:center;min-height:88px;text-align:left;transition:background .22s,border-color .22s,transform .22s,box-shadow .22s}
+.choice-name{display:grid;gap:4px}
+.choice-name small,.panel>small,.summary div>small,.blind small{font-size:13px;font-weight:750;color:var(--red);letter-spacing:.04em}
+.choice-name small{display:flex;align-items:center;gap:9px;line-height:18px}
+.choice-name small b{background:var(--red);color:var(--card);font-size:11px;line-height:1.6;padding:0 6px;border-radius:5px}
+.choice-name strong{font-size:clamp(25px,2.4vw,32px);line-height:1.12}
+.choice-info{border-left:1px solid var(--line);padding-left:17px;font-size:13px;color:var(--text);display:grid;gap:5px}
+.choice-info span{display:flex;align-items:center;gap:7px;line-height:21px}
+.choice-info svg{width:15px;height:15px}
+.choice-info .swatches{gap:4px}
+.swatches i{width:12px;height:7px;border-radius:6px}
+.go{width:36px;height:36px;border-radius:9px}
+.go svg{width:17px;transition:transform .22s}
+.benefits{list-style:none;padding:0;margin:20px 0 0;display:flex;gap:18px;color:var(--text);font-size:13px;animation-delay:.22s}
+.benefits li,.caption{display:flex;align-items:center;gap:9px}
+.benefits li:before,.caption:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+.preview{min-width:0;animation-delay:.19s;position:relative;padding-top:49px}
+.caption{position:absolute;top:0;left:0;color:var(--text);font-size:13px;font-weight:600}
+.caption:before{background:#234260}
+.deck{position:relative;width:min(62%,316px,max(274px,39vh));margin:auto;aspect-ratio:3/5;isolation:isolate;touch-action:pan-y pinch-zoom}
+.sheet{position:absolute;inset:0;transform-origin:center 85%;background:#272727;box-shadow:0 12px 38px #19191530;border-radius:7% / 4.2%;overflow:hidden;transition:transform .7s cubic-bezier(.19,.82,.22,1),box-shadow .55s,filter .5s;will-change:transform;color:#fff}
+.sheet img{display:block;width:100%;height:100%}
+.sheet[data-slot="0"]{z-index:2;box-shadow:0 20px 44px #19191540;transform:translateY(0)}
+.sheet[data-slot="1"]{transform:translate(12%,-3%) rotate(5deg) scale(.96);background:#1a284a}
+.sheet[data-slot="2"]{transform:translate(-12%,-3%) rotate(-5deg) scale(.96);background:#0f483c}
+.sheet:not([data-slot="0"]){pointer-events:none;filter:brightness(.85)}
+.dots{display:flex;justify-content:center;margin-top:8px}
+.dots button{width:28px;height:42px;display:grid;place-items:center}
+.dots button:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--line);transition:transform .25s,background .25s}
+.dots button[aria-pressed=true]:before{background:var(--green);transform:scale(1.3)}
+@media(hover:hover){
+  .choice:hover{border-color:var(--green);transform:translateY(-3px);box-shadow:var(--shadow)}
+  .choice:hover .go svg,.pill:hover svg{transform:translateX(2px)}
+  .pill:hover{box-shadow:0 6px 16px #14271e25}
+  .deck:hover .sheet[data-slot="0"]{transform:translateY(-5px) scale(1.02)}
+  .deck:hover .sheet[data-slot="1"]{transform:translate(16%,-3%) rotate(7deg) scale(.96)}
+  .deck:hover .sheet[data-slot="2"]{transform:translate(-16%,-3%) rotate(-7deg) scale(.96)}
+}
+.band,.more{padding:clamp(55px,7vw,100px) 0}
+.band{border-block:1px solid var(--line);background:var(--card)}
+.steps,#fieldGrid{margin-top:32px;display:grid;gap:15px}
+.steps{grid-template-columns:repeat(3,1fr)}
+.steps article,#fieldGrid article{padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.steps b{font-size:27px;font-weight:900;color:var(--red)}
+.steps h3{margin:18px 0 9px}
+.more>p{margin-top:12px}
+#fieldGrid{grid-template-columns:repeat(2,1fr)}
+#fieldGrid article{display:flex;gap:16px;align-items:center;background:var(--card)}
+#fieldGrid b,.letters b,#fieldTitle span{display:grid;place-items:center;width:44px;aspect-ratio:1;border-radius:12px;font-size:22px;color:#171714;flex:none}
+#fieldGrid p{font-size:14px;margin-top:6px}
+#faq h2{margin-bottom:20px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:700;padding:18px 0;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:24px Arial;transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+details[open] p{padding:0 0 20px;animation:appear .25s both}
+#faq .pill{margin-top:35px}
+footer{text-align:center;padding:32px;color:var(--text);font-size:14px}
+dialog{background:var(--card);color:var(--ink);border:0;border-radius:18px;padding:0 12px 12px;max-width:calc(100vw - 24px);width:min(480px,50svh + 8px);max-height:94svh}
+dialog header{display:flex;align-items:center;justify-content:space-between;height:50px;padding-left:4px}
+dialog button{width:44px;height:44px;font-size:27px}
+dialog img,.poster img{width:100%;height:auto;display:block;border-radius:12px}
+dialog::backdrop{background:#1119;backdrop-filter:blur(5px)}
+dialog[open]{animation:appear .27s both}
+html:has(dialog[open]){overflow:hidden}
+
+/* Questionnaire */
+#quiz,#report{padding-bottom:32px}
+.progress{position:sticky;top:var(--header);z-index:5;padding:17px 0;background:var(--paper)}
+.progress>div:first-child{display:flex;justify-content:space-between;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+#stepDots{display:flex;gap:5px;margin-top:8px}
+#stepDots i{height:6px;flex:1;background:var(--track);overflow:hidden;border-radius:10px}
+#stepDots i:before{content:"";display:block;width:var(--width);background:var(--green);height:100%;border-radius:inherit}
+#fieldTitle{font-size:clamp(23px,3vw,34px);display:flex;align-items:center;gap:12px;margin:12px 0 23px}
+#fieldTitle span{border-radius:50%;width:36px;font-size:19px}
+.question-card,.panel{position:relative;background:var(--card);border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);padding:26px;margin:0 0 16px;scroll-margin-block:82px;overflow:hidden}
+.question-card{animation:appear .38s both}
+.question-card:before,.summary:before{position:absolute;content:"";inset:0 0 auto;height:5px;background:var(--green)}
+.question-card h2{display:flex;align-items:center;gap:12px;font-size:25px;overflow-wrap:anywhere}
+.question-card small{padding:5px 9px;background:var(--wash);border-radius:20px;color:var(--green);letter-spacing:0;font-size:14px;font-weight:750}
+.question-card p{font-size:15px;margin:11px 0 17px}
+.question-card.missing{border-color:var(--red)}
+.options{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.option,.controls button:not(#pageHint){min-height:52px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px}
+.option{background:var(--paper);border:1px solid var(--line);position:relative;overflow:hidden;transition:background .22s,border-color .22s,transform .15s}
+.option:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--green);transform:scaleY(0);transition:transform .23s}
+.option i{width:17px;height:17px;border-radius:50%;border:1px solid var(--text);display:grid;place-items:center}
+.option[aria-checked=true]{border-color:var(--green);background:var(--wash);color:var(--green)}
+.option[aria-checked=true]:before{transform:none}
+.option[aria-checked=true] i{border-color:var(--green);background:var(--green);animation:pop .25s both}
+.option[aria-checked=true] i:before{content:"";height:8px;width:4px;border:solid var(--inverse);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+@media(hover:hover){.option:hover{border-color:var(--green);background:var(--wash)}}
+.controls{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;position:sticky;bottom:0;background:var(--paper);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 -10px 20px -20px #0005}
+#prevButton{border:1px solid var(--line)}
+#prevButton svg{transform:rotate(180deg)}
+#prevButton:disabled,#nextButton.incomplete{opacity:.55}
+#pageHint{color:var(--text);font-size:14px}
+#pageHint:enabled{text-decoration:underline;text-underline-offset:4px}
+#toast:not(:empty){position:fixed;bottom:calc(95px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--green);color:var(--inverse);border-radius:30px;padding:10px 20px;font-size:14px;white-space:nowrap;z-index:12}
+/* Report */
+#report h1{font-size:clamp(28px,4.2vw,50px);margin:38px 0 30px}
+.panel{padding:32px}
+.panel h2{font-size:clamp(23px,3.2vw,32px);margin:4px 0 12px}
+.summary{display:grid;grid-template-columns:1fr 26%;align-items:center;gap:22px}
+.summary>div:nth-child(2){grid-row:1;grid-column:1}
+.portrait{grid-column:2;grid-row:1;display:block;width:100%;height:auto;border-radius:12px}
+.persona-name{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.persona-name span{font-size:13px;font-weight:650;line-height:1.55;letter-spacing:0;border-radius:8px;padding:5px 10px;background:var(--wash);color:var(--green)}
+.total{font-size:clamp(64px,9vw,98px);font-weight:900;line-height:1.16;letter-spacing:-.06em;color:var(--green)}
+.summary .total small{font-size:18px;letter-spacing:0;color:var(--text)}
+.summary p,.counts{grid-column:1/-1}
+.counts,.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.counts div{border-top:1px solid var(--line);padding-top:12px;color:var(--text);font-size:15px}
+.counts i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.counts b{display:block;color:var(--ink);font-size:23px;margin-top:4px}
+.code{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-.04em;margin:16px 0 10px;color:var(--green)}
+.letters{grid-template-columns:1fr 1fr}
+.letters span{display:flex;gap:8px;align-items:center;font-size:14px}
+.letters b{width:25px;border-radius:6px;font-size:14px}
+.rank{display:grid;grid-template-columns:24px 190px 1fr 86px;align-items:center;gap:8px;margin-top:20px;font-variant-numeric:tabular-nums}
+.rank small{font-size:13px;color:var(--text)}
+.rank span{grid-column:4;text-align:right;font-size:18px;font-weight:700}
+.bar{grid-column:3;grid-row:1;height:11px;border-radius:20px;overflow:hidden;background:var(--track)}
+.bar i{display:block;border-radius:inherit;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--color),white 30%),color-mix(in srgb,var(--color),black 23%));transform-origin:left;transition:transform .85s cubic-bezier(.22,.74,.28,1) .18s}
+.waiting .bar i{transform:scaleX(0)}
+.blind{border-top:1px solid var(--line);margin-top:20px;padding-top:17px}
+.blind h3{margin:6px 0}
+.poster{text-align:center}
+.poster img{max-width:440px;margin:20px auto 26px;border-radius:22px;box-shadow:0 16px 30px -14px #0005}
+.end{display:flex;justify-content:center;gap:32px;padding:20px 0}
+.end button{border-bottom:1px solid;color:var(--green)}
+.reveal{transition:opacity .55s,transform .6s cubic-bezier(.18,.7,.18,1)}
+.waiting{opacity:0;transform:translateY(22px)}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.2)}100%{transform:none}}
+
+@media(max-width:1000px){
+  .wrap,.narrow{width:calc(100% - 56px)}
+  .hero{grid-template-columns:52% 1fr;gap:3%}
+  .deck{width:68%}
+  .choice{padding:13px 15px;grid-template-columns:1fr 111px 34px}
+  .choice-info{padding-left:12px}
+  .steps article,#fieldGrid article{padding:18px}
+  #nav{gap:18px}
+  .mast-inner{gap:20px}
+}
+@media(max-width:800px){
+  :root{--header:58px}
+  .mast-inner{padding:0 16px;gap:10px}
+  .logo{font-size:clamp(18px,5.6vw,24px)}
+  .menu{width:44px;height:44px;display:grid;align-content:center;justify-content:center;gap:5px;margin-right:-7px}
+  .menu i{height:2px;background:var(--ink);border-radius:3px;width:22px;transition:transform .25s,opacity .2s}
+  .open .menu i:first-child{transform:translateY(7px) rotate(45deg)}
+  .open .menu i:nth-child(2){opacity:0}
+  .open .menu i:last-child{transform:translateY(-7px) rotate(-45deg)}
+  .nav-start,#nav{display:none}
+  .open #nav{position:absolute;display:grid;gap:0;top:100%;left:0;right:0;background:var(--paper);padding:4px 18px 16px;border-bottom:1px solid var(--line);box-shadow:0 22px 24px -24px #1115;animation:appear .24s both}
+  #nav>*{border-top:1px solid var(--line);padding:14px 0;text-align:left;color:var(--ink)}
+  .theme{width:42px;height:42px}
+  .leave{min-height:41px;font-size:14px;padding:0 15px}
+  .hero{display:block;min-height:auto;padding:26px 0 42px;max-width:560px}
+  .preview{margin-top:42px;padding-top:61px}
+  .deck{width:min(72%,310px)}
+  .steps,#fieldGrid{grid-template-columns:1fr}
+  .steps h3{margin:8px 0}
+  .steps article{display:grid;grid-template-columns:42px 1fr;column-gap:8px}
+  .steps b{grid-row:span 2}
+  .options{grid-template-columns:1fr 1fr}
+  .rank{grid-template-columns:23px 1fr auto;row-gap:6px;column-gap:4px}
+  .rank span{grid-column:3}
+  .bar{grid-column:2/-1;grid-row:2;height:9px}
+}
+@media(max-width:600px){
+  .wrap,.narrow{width:calc(100% - 32px)}
+  .hero{padding-top:21px}
+  .intro h1{font-size:clamp(34px,10.45vw,49px);line-height:1.11;letter-spacing:-.052em}
+  .intro p{font-size:15px;line-height:1.55;margin:13px 0 24px}
+  .choice{grid-template-columns:minmax(0,1fr) 36px;column-gap:12px;row-gap:11px;padding:14px 13px 12px 15px}
+  .choice-name{gap:2px}
+  .choice-name strong{font-size:clamp(26px,7.7vw,32px)}
+  .choice-name small{font-size:12px}
+  .choice-info{grid-row:2;grid-column:1;display:flex;align-items:center;gap:17px;border-left:0;border-top:1px solid var(--line);padding:9px 0 0;font-size:13px}
+  .choice-info span{line-height:19px}
+  .go{grid-column:2;grid-row:1;width:35px;height:35px}
+  .benefits{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:16px}
+  .preview{margin-top:38px}
+  .more>p,.steps p,details p{font-size:15px}
+  #fieldGrid,.steps{gap:11px;margin-top:21px}
+  #fieldGrid article{padding:16px;gap:13px}
+  #fieldGrid h3,summary{font-size:17px}
+  .progress{padding:12px 0 13px}
+  .progress>div:first-child{font-size:13px}
+  #stepDots{gap:4px}
+  #fieldTitle{font-size:clamp(19px,5.9vw,26px);gap:9px;margin:6px 0 15px}
+  #fieldTitle span{width:29px;font-size:16px}
+  .question-card,.panel{padding:20px 17px;margin-bottom:13px}
+  .question-card h2{font-size:21px;gap:9px}
+  .question-card p{font-size:14px;margin:10px 0 14px;line-height:1.65}
+  .question-card small{padding:5px 8px;font-size:13px}
+  .options{gap:8px}
+  .option{font-size:15px;gap:8px;min-height:52px}
+  .controls{gap:9px;padding-top:9px}
+  .controls button:not(#pageHint){font-size:15px;min-height:47px;gap:6px;padding:0 3px;border-radius:10px}
+  #pageHint{font-size:13px;min-height:44px}
+  .controls svg{width:17px}
+  #report h1{font-size:clamp(22px,7.7vw,38px);margin:26px 0 22px;line-height:1.18}
+  .summary{grid-template-columns:1fr 34%;gap:15px 8px}
+  .persona-name{align-items:flex-start;flex-direction:column}
+  .summary h2{font-size:clamp(18px,4.9vw,23px);text-wrap:balance;margin:6px 0 0}
+  .total{font-size:clamp(44px,13vw,68px)}
+  .summary .total small{font-size:14px}
+  .panel p{font-size:15px}
+  .counts{grid-template-columns:1fr 1fr;gap:12px}
+  .counts div{font-size:14px;display:flex;align-items:center}
+  .counts b{font-size:16px;margin:0 0 0 auto}
+  .letters{grid-template-columns:1fr}
+  .rank{font-size:15px;margin-top:16px}
+  .rank span{font-size:16px}
+  .rank small{font-size:12px}
+  .poster h2{font-size:clamp(18px,5.4vw,25px)}
+  .poster img{border-radius:15px}
+}
+@media(max-width:360px){
+  .mast-inner{gap:6px;padding:0 12px}
+  .leave{gap:5px;padding:0 10px}
+  .question-card,.panel{padding:18px 12px}
+  .option{gap:6px;font-size:14px}
+  .controls{gap:6px}
+  .controls button:not(#pageHint){font-size:14px;gap:4px}
+  .counts div{font-size:13px}
+  .counts b{font-size:14px}
+  .choice-info{gap:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  :root,:root.dark{--paper:white;--card:white;--ink:black;--text:#303030;--green:#12342d;--red:#891018;--line:#ccc;color-scheme:light}
+  *{print-color-adjust:exact;animation:none!important}
+  .mast,.end,.poster button,.poster p,.controls{display:none!important}
+  .panel,.question-card{break-inside:avoid;box-shadow:none}
+  .waiting{opacity:1;transform:none}
+  .waiting .bar i{transform:none}
+  .poster img{max-width:390px}
+}
+
+</style>
+</head>
+<body data-view="home">
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14a9 9 0 0 1-10.8-11 9.1 9.1 0 1 0 10.8 11Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M4 3v17h17M9 15V9m5 6V5m5 10v-4"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="mast-inner">
+      <button class="logo" data-action="home" aria-label="2026-100认知首页"><b>2026-100</b>认知</button>
+      <nav id="nav" aria-label="主导航">
+        <a href="#how">玩法说明</a><a href="#fields">十大领域</a>
+        <button data-action="example">报告示例</button><a href="#faq">常见问题</a>
+      </nav>
+      <button id="theme" class="theme" aria-label="切换到深色模式" data-action="theme"><svg><use href="#moon"/></svg></button>
+      <button class="pill nav-start" data-action="start"><span>开始</span><svg><use href="#arrow"/></svg></button>
+      <button class="menu" data-action="menu" aria-label="打开菜单" aria-controls="nav" aria-expanded="false"><i></i><i></i><i></i></button>
+      <button class="pill leave" data-action="home">返回首页<svg><use href="#arrow"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <div id="home">
+      <section class="hero wrap">
+        <div class="intro">
+          <h1>2026 年的热点，<br><em>你还记得多少？</em></h1>
+          <p>从「月薪猫」到「十五五规划」，用 100 个关键词回看这一年，看看你最熟悉哪些话题，又错过了哪些热搜。</p>
+          <div class="choices">
+            <button data-action="start" class="choice">
+              <span class="choice-name"><small>年度冲浪测试 <b>100 题</b></small><strong id="goLabel">开始测试</strong></span>
+              <span class="choice-info"><span><svg><use href="#clock"/></svg>约 8 分钟</span><span id="resume">共 10 页</span></span>
+              <span class="go"><svg><use href="#arrow"/></svg></span>
+            </button>
+            <a href="#fields" class="choice">
+              <span class="choice-name"><small>关键词范围</small><strong>十大领域</strong></span>
+              <span class="choice-info"><span><svg><use href="#stack"/></svg>每页 10 题</span><span class="swatches" aria-hidden="true"></span></span>
+              <span class="go"><svg><use href="#arrow"/></svg></span>
+            </a>
+            <button data-action="example" class="choice">
+              <span class="choice-name"><small>结果预览</small><strong>报告示例</strong></span>
+              <span class="choice-info"><span><svg><use href="#chart"/></svg>认知人格</span><span>年度海报</span></span>
+              <span class="go"><svg><use href="#arrow"/></svg></span>
+            </button>
+          </div>
+          <ul class="benefits"><li>免费</li><li>匿名</li><li>无需登录</li><li>即时出结果</li></ul>
+        </div>
+        <aside class="preview" aria-label="报告示例轮播">
+          <div class="caption">结果示例</div>
+          <div class="deck" id="deck"></div>
+          <div class="dots" id="dots"></div>
+        </aside>
+      </section>
+      <section class="band reveal" id="how">
+        <div class="wrap"><h2>冲浪测试怎么玩？</h2>
+          <div class="steps">
+            <article><b>01</b><h3>回想第一次看到这个词</h3><p>从第 100 个词倒数到第 1 个。每页一个领域，按读解释之前的印象选。</p></article>
+            <article><b>02</b><h3>选出你熟悉的程度</h3><p>闻所未闻得 0 分，单纯听过得 0.6 分，有所了解得 0.8 分，深度认知得 1 分。</p></article>
+            <article><b>03</b><h3>领取你的年度报告</h3><p>看总分和十大领域排名，找出自己的知识盲区，再保存专属认知海报。</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap more reveal" id="fields"><h2>十大领域</h2><p>从热梗到国际局势，每个领域精选 10 个关键词。</p><div id="fieldGrid"></div></section>
+      <section class="band reveal" id="faq"><div class="narrow">
+        <h2>常见问题</h2>
+        <details><summary>看完解释才想起来，怎么选？</summary><p>之前只认得名字就选「单纯听过」。知道来龙去脉可以选「有所了解」，能讲清细节和影响就选「深度认知」。</p></details>
+        <details><summary>认知人格和编号怎么生成？</summary><p>得分最高的领域决定你的动物人格。多个领域并列第一会解锁隐藏人格，零分和满分则各有专属形态。编号由排名前四的领域字母和年份组成，同分时按题库分类顺序排列。</p></details>
+        <details><summary>可以中途离开吗？</summary><p>可以返回首页继续作答。进度只保存在当前标签页，关闭后会清除。完成后可以把报告海报保存到手机。</p></details>
+        <button class="pill" data-action="start">开始测试<svg><use href="#arrow"/></svg></button>
+      </div></section>
+      <footer>100surf · 2026 年冲浪测试</footer>
+    </div>
+    <section id="quiz" class="narrow" hidden>
+      <header class="progress">
+        <div><span id="pageCode"></span><span id="progressCount"></span></div>
+        <div id="stepDots" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="100"></div>
+      </header>
+      <h1 id="fieldTitle" tabindex="-1"></h1>
+      <div id="questionList"></div>
+      <nav class="controls" aria-label="问卷翻页">
+        <button id="prevButton" data-action="prev"><svg><use href="#arrow"/></svg>上一页</button>
+        <button data-action="missing" id="pageHint" aria-live="polite"></button>
+        <button id="nextButton" data-action="next" class="pill"><span></span><svg><use href="#arrow"/></svg></button>
+      </nav>
+    </section>
+    <section id="report" class="narrow" hidden></section>
+  </main>
+  <dialog id="example" aria-label="报告示例"><header><b>报告示例</b><button data-action="close" aria-label="关闭示例">×</button></header><div id="exampleBody"></div></dialog>
+  <div id="toast" role="status"></div>
+<!-- 题库 -->
+<script>
+window.KEYWORDS = [{"category":"国家大事与国际局势","number":1,"term":"十五五规划","description":"中国2026—2030年发展规划","blindspot":"国家都开始规划下一个五年了，你还在规划今晚吃什么。"},{"category":"国家大事与国际局势","number":2,"term":"深圳APEC","description":"中国深圳举办亚太经合组织领导人非正式会议","blindspot":"国际大佬都要来深圳开会了，你的行程表却依然空空如也。"},{"category":"国家大事与国际局势","number":3,"term":"中美元首会晤","description":"2026年中美高层外交互动","blindspot":"两个大国的领导人都见面了，你却还不知道他们聊了些什么。"},{"category":"国家大事与国际局势","number":4,"term":"美以伊战争","description":"美国、以色列与伊朗军事冲突","blindspot":"中东局势都快写成连续剧了，你还没追上第一集。"},{"category":"国家大事与国际局势","number":5,"term":"霍尔木兹海峡","description":"中东战争引发的国际能源运输问题","blindspot":"全球能源运输的重要咽喉，你的国际地理知识却在这里堵车了。"},{"category":"国家大事与国际局势","number":6,"term":"马杜罗被捕","description":"美国对委内瑞拉采取军事行动","blindspot":"国际新闻出了大剧情，你却连主角是谁都没认出来。"},{"category":"国家大事与国际局势","number":7,"term":"美国中期选举","description":"2026年美国国会中期选举","blindspot":"美国政治又要迎来大考，你却连考场在哪都不知道。"},{"category":"国家大事与国际局势","number":8,"term":"欧洲愤怒之秋","description":"法国、塞尔维亚等地爆发的抗议","blindspot":"欧洲人都开始表达不满了，你还以为秋天只是适合穿风衣。"},{"category":"国家大事与国际局势","number":9,"term":"胡塞武装","description":"也门/红海局势","blindspot":"红海航运的搅局者，你的世界地图上却还没有他们的位置。"},{"category":"国家大事与国际局势","number":10,"term":"高层反腐","description":"张、马、陈的撤职/被查、魏李的判刑","blindspot":"反腐新闻持续更新，你的吃瓜雷达却偏偏在这里失灵。"},{"category":"经济产业","number":11,"term":"平陆运河","description":"新中国成立以来建设的首条江海直达运河","blindspot":"一条可能改变西南物流格局的运河，你却连它通向哪里都不知道。"},{"category":"经济产业","number":12,"term":"人形机器人量产","description":"人形机器人产业从实验室走向规模化生产全年预计生产突破10万台","blindspot":"机器人都准备批量上岗了，你还没准备好面对同事不再是人类。"},{"category":"经济产业","number":13,"term":"中东能源供应危机","description":"美以伊冲突导致霍尔木兹海峡航运受阻，全球石油、天然气及化工原料供应链遭遇严重冲击","blindspot":"石油市场风起云涌，你的加油站知识储备却毫无波澜。"},{"category":"经济产业","number":14,"term":"SpaceX上市","description":"SpaceX于2026年6月启动首次公开募股并登陆纳斯达克，成为全球资本市场关注的超级IPO","blindspot":"马斯克的商业帝国又有新动静，你却还在等股票开户优惠。"},{"category":"经济产业","number":15,"term":"特斯拉Robotaxi","description":"特斯拉加速推进无人驾驶出租车商业化","blindspot":"无人驾驶出租车都要来了，你还在担心打车时司机绕路。"},{"category":"经济产业","number":16,"term":"英伟达AI芯片","description":"英伟达推出Vera Rubin新一代AI计算平台，进一步推动全球人工智能算力基础设施升级","blindspot":"AI的算力心脏你都没听说过，难怪电脑一运行就开始喘气。"},{"category":"经济产业","number":17,"term":"iPhone Duo","description":"苹果推出首款折叠屏手机iPhone Duo，标志着iPhone正式进入折叠屏时代","blindspot":"苹果产品线又有新动向，你的手机还在坚守上一代的尊严。"},{"category":"经济产业","number":18,"term":"黄金价格波动","description":"中东战争、全球避险需求及利率预期交织，黄金价格突破 5589 美元/盎司历史峰值","blindspot":"黄金涨跌牵动无数人的心，你却连金价今天几位数都不知道。"},{"category":"经济产业","number":19,"term":"智能新能源汽车","description":"以比亚迪为代表的中国新能源汽车加速融合智能驾驶、AI座舱和整车智能化，成为中国制造业参与全球竞争的重要代表","blindspot":"汽车行业都快变成科技行业了，你还在研究油箱有多大。"},{"category":"经济产业","number":20,"term":"具身智能与穿戴","description":"AI智能体开始与智能眼镜、智能手表及机器人等终端结合，让人工智能从屏幕走向现实生活","blindspot":"AI都准备长出身体了，你的智能手表还只会提醒你该站起来。"},{"category":"AI与科技","number":21,"term":"Seedance 2.0","description":"字节跳动AI视频生成模型","blindspot":"AI视频生成又进化了，你还在为剪辑视频的转场效果发愁。"},{"category":"AI与科技","number":22,"term":"AI漫剧","description":"AI生成动画短剧成为热门内容形式","blindspot":"AI都开始批量生产动漫连续剧了，你还在等下一部番更新。"},{"category":"AI与科技","number":23,"term":"智能体Agent","description":"能够自主执行任务的AI应用","blindspot":"AI都能自己接活干活了，你还在手把手教它怎么回答问题。"},{"category":"AI与科技","number":24,"term":"词元Token","description":"AI大模型计量与产业应用","blindspot":"AI聊天的计量单位你都不知道，难怪每次看到额度消耗都一脸茫然。"},{"category":"AI与科技","number":25,"term":"人形机器人运动会","description":"人形机器人竞技与展示活动","blindspot":"机器人都开始参加运动会了，你的运动计划却还停留在收藏夹里。"},{"category":"AI与科技","number":26,"term":"脑机接口","description":"脑机接口医疗产品注册与商业化","blindspot":"人类都在研究用意念控制设备了，你却连手机语音输入都懒得用。"},{"category":"AI与科技","number":27,"term":"神舟二十四号","description":"中国载人航天任务","blindspot":"中国航天又有新任务，你的太空知识却还停留在小时候的课本里。"},{"category":"AI与科技","number":28,"term":"华龙一号","description":"中国自主三代核电技术","blindspot":"中国核电技术的代表作，你却以为这是什么新款国产汽车。"},{"category":"AI与科技","number":29,"term":"商业火箭回收","description":"中国商业航天可重复使用技术","blindspot":"火箭都开始研究循环利用了，你还在研究怎么把快递盒扔掉。"},{"category":"AI与科技","number":30,"term":"阿尔忒弥斯2号","description":"人类时隔54年再飞月球（绕月返回）","blindspot":"人类重返月球的计划正在推进，你却连月球上次热闹是什么时候都忘了。"},{"category":"文旅体育","number":31,"term":"景德镇申遗","description":"景德镇手工业遗存申报世界文化遗产","blindspot":"千年瓷都的文化魅力你没关注，家里的碗倒是天天在用。"},{"category":"文旅体育","number":32,"term":"中餐申遗","description":"“中餐”申遗成功","blindspot":"中餐都要走向世界了，你还在纠结今天点哪家外卖。"},{"category":"文旅体育","number":33,"term":"美加墨世界杯","description":"2026年国际足联世界杯","blindspot":"三个国家联合办世界杯，你却连球什么时候开赛都不知道。"},{"category":"文旅体育","number":34,"term":"爱知名古屋亚运会","description":"2026年爱知·名古屋亚运会","blindspot":"亚洲体育盛会即将登场，你的体育资讯还停留在上届亚运会。"},{"category":"文旅体育","number":35,"term":"米兰-科尔蒂纳冬奥会","description":"2026年意大利冬季奥运会","blindspot":"冬奥会都换新赛场了，你却还以为冰雪运动只在北方流行。"},{"category":"文旅体育","number":36,"term":"马拉松世界纪录","description":"肯尼亚选手塞巴斯蒂安·萨维打破马拉松世界纪录","blindspot":"人类跑步速度又有新突破，你跑去楼下拿外卖都嫌远。"},{"category":"文旅体育","number":37,"term":"体坛双“钦”","description":"郑钦文中网夺冠，王楚钦热点频发","blindspot":"体育圈的双钦组合你都不认识，看来你平时只关心比赛结果。"},{"category":"文旅体育","number":38,"term":"Color Walk","description":"按照颜色探索城市的活动","blindspot":"别人把城市散步走成了色彩艺术，你出门只关心导航怎么走。"},{"category":"文旅体育","number":39,"term":"China Haul","description":"海外网友展示中国商品开箱的购物热潮","blindspot":"中国好物在海外掀起购物热潮，你却还不知道外国网友在疯狂买什么。"},{"category":"文旅体育","number":40,"term":"甲亢哥二次中国行","description":"美国网红IShowSpeed再次来华","blindspot":"国际网红又来中国体验生活，你却连他上次来干了什么都不知道。"},{"category":"社会热点","number":41,"term":"跨省医保共济","description":"医保公共服务跨区域协同","blindspot":"医保都能跨省互助了，你的知识更新却还没跨出本省。"},{"category":"社会热点","number":42,"term":"社保调整","description":"社保纳入税务处罚范围/基础养老金上调","blindspot":"社保关系到每个人的钱袋子，你却连自己的社保缴了多少都不清楚。"},{"category":"社会热点","number":43,"term":"梅姨落网","description":"拐卖儿童相关案件嫌疑人追查事件","blindspot":"多年追踪的社会热点迎来新进展，你的记忆里却连这号人物都没加载出来。"},{"category":"社会热点","number":44,"term":"“盲道摆拍”谣言案","description":"博主虚假摆拍“盲人女孩在盲道被撞反被骂”","blindspot":"连盲道上的新闻都能闹出真假风波，你的吃瓜之前还得先学会辨瓜。"},{"category":"社会热点","number":45,"term":"鹅腿阿姨","description":"卖鸭腿的“鹅腿阿姨”被举报事件","blindspot":"别人靠一只鹅腿火遍全网，你却连这只鹅的职业生涯都没关注。"},{"category":"社会热点","number":46,"term":"尊界V800","description":"尊界V800刹车踏板断裂争议","blindspot":"国产豪华汽车又有新成员，你的汽车知识还停留在认识方向盘。"},{"category":"社会热点","number":47,"term":"错峰休假","description":"2026年受到关注的休假安排","blindspot":"别人研究怎么错峰休假，你连年假还有几天都没算明白。"},{"category":"社会热点","number":48,"term":"《置身钉内》","description":"钉钉前员工 7.5 万字离职长文《置身钉内》","blindspot":"这部作品都进入年度话题了，你却还在钉钉里找昨天的文件。"},{"category":"社会热点","number":49,"term":"AI艺人库","description":"爱奇艺“AI艺人库”罗生门","blindspot":"AI都开始整理艺人资源库了，你的收藏夹却还在手动存明星照片。"},{"category":"社会热点","number":50,"term":"“竹知了”投诉争议","description":"传统玩具“竹知了”相关短视频被华为以“损害商誉”为由批量投诉下架，事件迅速登上热搜","blindspot":"一只竹子做的知了都能引发讨论，你却连它长什么样都没见过。"},{"category":"文娱作品","number":51,"term":"《GTA6》","description":"Rockstar Games年度现象级游戏，发售首日销售额创纪录，并斩获TGA 2026年度游戏大奖。","blindspot":"游戏玩家等了这么多年，你却连它为什么这么火都不知道。"},{"category":"文娱作品","number":52,"term":"《给阿嬷的情书》","description":"2026年国产电影最大黑马之一，以潮汕文化、侨批和跨越时代的亲情故事实现口碑与票房双丰收。","blindspot":"别人已经被作品感动得稀里哗啦，你还不知道这封情书写给谁。"},{"category":"文娱作品","number":53,"term":"《影之刃零》","description":"国产武侠动作3A游戏代表作，以独特的「功夫朋克」美学和流畅战斗系统赢得全球玩家关注。","blindspot":"国产动作游戏都准备在全球秀肌肉了，你却还没听过它的名字。"},{"category":"文娱作品","number":54,"term":"《牛来》","description":"国产独立动画电影，以母子两人历时五年手工制作的经历引发关注，成为2026年暑期档特别的现象级话题。","blindspot":"这部作品都进入年度话题了，你却还在问牛到底来没来。"},{"category":"文娱作品","number":55,"term":"《蜘蛛侠：崭新之日》","description":"蜘蛛侠系列2026年重磅电影，凭借汤姆·赫兰德回归及超高全球票房再度掀起超级英雄热潮。","blindspot":"蜘蛛侠都准备开启新篇章了，你的漫威时间线还停在上一个宇宙。"},{"category":"文娱作品","number":56,"term":"《奥德赛》","description":"克里斯托弗·诺兰执导的史诗冒险电影，以《奥德赛》神话为蓝本，凭借IMAX实景拍摄和宏大叙事成为年度电影焦点。","blindspot":"这部作品的关注度都拉满了，你却还以为是在聊古希腊史诗。"},{"category":"文娱作品","number":57,"term":"《主角》","description":"改编自陈彦茅盾文学奖获奖小说的电视剧，以秦腔演员的半世纪人生带火秦腔文化，成为年度收视热门剧集。","blindspot":"连年度文娱作品都没关注，你可能真的活成了自己人生里的路人甲。"},{"category":"文娱作品","number":58,"term":"《欢迎来龙餐馆》","description":"沈腾主演、文牧野执导的反战题材电影，通过中东战乱中的中国餐馆故事实现票房与口碑双丰收。","blindspot":"别人都在讨论这家餐馆了，你却连菜单都还没见过。"},{"category":"文娱作品","number":59,"term":"《中国女足》","description":"2026年中国女足各级国家队集体取得突破，成年队及U17、U20队均跻身亚洲杯四强，重燃球迷期待。","blindspot":"女足姑娘们的赛场表现值得关注，你却只在世界杯时想起足球。"},{"category":"文娱作品","number":60,"term":"《后会友期》","description":"由芒果TV推出的友情治愈纪实真人秀，聚焦曾经亲密、后来疏远的朋友关系","blindspot":"别人已经开始讨论这部作品，你却还没收到它的见面邀请。"},{"category":"话题人物","number":61,"term":"张雪峰","description":"教育博主张雪峰猝然去世引发社会集体关注","blindspot":"考研圈的知名人物你都不知道，看来你的升学资讯已经彻底毕业了。"},{"category":"话题人物","number":62,"term":"许家印","description":"许家印案宣判成为2026年标志性案件之一","blindspot":"曾经的商业风云人物，你却对这场商业大戏毫无印象。"},{"category":"话题人物","number":63,"term":"姆巴佩","description":"法国足球巨星姆巴佩采访中辱华事件","blindspot":"足坛巨星都认不出来，你看足球可能真的只是在看草坪。"},{"category":"话题人物","number":64,"term":"梁杰财","description":"华侨厨师梁杰财遇袭案引发热烈种族话题争议","blindspot":"这位年度人物你都没关注，看来你的公众人物通讯录需要更新了。"},{"category":"话题人物","number":65,"term":"黄仁勋","description":"英伟达创始人及AI产业相关动态","blindspot":"AI时代的关键人物你都不认识，看来你只知道AI好用，不知道是谁在背后造发动机。"},{"category":"话题人物","number":66,"term":"哈梅内伊","description":"伊朗最高领袖及中东局势","blindspot":"中东政局的重要人物，你却还在用地理课本认识伊朗。"},{"category":"话题人物","number":67,"term":"邓煜/王虹","description":"2名中国数学家获菲尔兹奖","blindspot":"这组人物都进入年度话题了，你的新闻人物识别系统却显示查无此人。"},{"category":"话题人物","number":68,"term":"埃隆马斯克","description":"世界首个万亿级美元富豪","blindspot":"这位科技圈顶流你都不知道，看来你真的很少刷科技新闻。"},{"category":"话题人物","number":69,"term":"沃齐尼亚","description":"40岁高龄零封西班牙，助佛得角历史性晋级淘汰赛","blindspot":"网球圈的名字你都没听过，看来你的体育资讯订阅还没覆盖到这片赛场。"},{"category":"话题人物","number":70,"term":"刘欢","description":"承载一代人音乐记忆的音乐家去世","blindspot":"华语乐坛的重要人物你都不认识，建议给自己的音乐收藏补补课。"},{"category":"天灾人祸","number":71,"term":"尼泊尔—中国西藏洪灾","description":"洪水摧毁了吉隆口岸和尼泊尔沿岸建筑，7k+人遇难","blindspot":"跨境灾害带来的影响都没关注，你的地理雷达似乎暂时关机了。"},{"category":"天灾人祸","number":72,"term":"委内瑞拉地震","description":"委内瑞拉7.2和7.5级地震，造成6500多人死亡","blindspot":"南美洲发生地震都不知道，你的世界新闻地图是不是少开了一大片？"},{"category":"天灾人祸","number":73,"term":"留神峪煤矿爆炸","description":"留神峪煤矿发生瓦斯爆炸造成90人死亡","blindspot":"这起安全事故你都没听说过，看来安全生产新闻还没进入你的信息流。"},{"category":"天灾人祸","number":74,"term":"台风“美莎克”","description":"广西165万多人受灾，遇难159人、失联10人/湖北龙卷风","blindspot":"台风都起好名字了，你却还在问今天外面为什么风这么大。"},{"category":"天灾人祸","number":75,"term":"7·17彭水山体垮塌事故","description":"重庆彭水发生大型山体崩塌致51人遇难，10人失联","blindspot":"这起地质灾害你都没关注，看来你的天气预报只看晴天和下雨。"},{"category":"天灾人祸","number":76,"term":"浏阳烟花车间爆炸","description":"浏阳市华盛烟花制造燃放有限公司车间发生爆炸，事故造成37人死亡、1人失联","blindspot":"烟花背后的安全问题值得关注，你却只记得过年放烟花。"},{"category":"天灾人祸","number":77,"term":"西班牙列车事故","description":"西班牙一年发生2起列车重大相撞/脱轨事故","blindspot":"欧洲铁路出了重大事故，你的国际新闻订阅却没有跟上。"},{"category":"天灾人祸","number":78,"term":"宁德隧道事故","description":"宁德福鼎一隧道发生车辆着火事故，已致22人死亡","blindspot":"隧道安全问题都上了新闻，你却只关心导航还要多久到。"},{"category":"天灾人祸","number":79,"term":"贝尔格莱德军工厂爆炸事故","description":"塞尔维亚首都贝尔格莱德郊区发生军工厂爆炸事故，造成11人死亡，1772人就医","blindspot":"国际安全新闻你都没刷到，看来你的新闻雷达只接收娱乐频道。"},{"category":"天灾人祸","number":80,"term":"超级厄尔尼诺","description":"世界气象组织宣布2026–2027年厄尔尼诺为自1950年有记录以来最强厄尔尼诺","blindspot":"全球气候可能迎来新变化，你却还在纠结空调开多少度。"},{"category":"生活、消费与流行文化","number":81,"term":"红果短剧","description":"字节跳动旗下短剧平台红果短剧，凭借免费短剧和海量内容成为短剧市场的重要代表。","blindspot":"短剧都已经统治了不少人的碎片时间，你却还在坚持一集四十五分钟的尊严。"},{"category":"生活、消费与流行文化","number":82,"term":"拼豆","description":"将彩色塑料豆按照图案排列，再通过熨烫固定成像素风作品的手工活动。","blindspot":"别人用小珠子拼出艺术品，你却连豆子都没认出来。"},{"category":"生活、消费与流行文化","number":83,"term":"超长蛋挞","description":"因超长造型而走红的创意蛋挞，将传统蛋挞做成类似长条状的趣味食品。","blindspot":"蛋挞都开始突破长度限制了，你的甜品知识还停留在传统圆形。"},{"category":"生活、消费与流行文化","number":84,"term":"养龙虾","description":"指通过部署和使用OpenClaw等AI智能体，让AI像宠物一样被配置、培养和使用。","blindspot":"别人忙着养龙虾，你却还在疑惑这到底是水产养殖还是AI养成。"},{"category":"生活、消费与流行文化","number":85,"term":"闪身步","description":"源自篮球运动的突破技巧，通过快速变向和身体晃动摆脱防守，也常用于网络模仿。","blindspot":"别人已经研究起新式身法，你却还在研究怎么躲开周一。"},{"category":"生活、消费与流行文化","number":86,"term":"张雪机车","description":"中国摩托车品牌张雪机车，凭借国产赛车在国际赛事中的亮眼表现受到广泛关注。","blindspot":"国产摩托车圈的热门名字你都不知道，看来你对两轮世界不太感冒。"},{"category":"生活、消费与流行文化","number":87,"term":"耍起文化","description":"源自地方方言和生活表达，强调尽情玩乐、享受生活的松弛感与娱乐精神。","blindspot":"别人已经玩出新的文化表达，你却还在问这两个字到底怎么耍。"},{"category":"生活、消费与流行文化","number":88,"term":"SBTI人格测试","description":"一种以搞怪、戏谑方式设计的人格测试，通过夸张标签和趣味结果制造社交话题。","blindspot":"MBTI还没研究明白，互联网又给你安排了新的人格身份证。"},{"category":"生活、消费与流行文化","number":89,"term":"「手搓」商品","description":"指不依赖成熟工业生产线，利用个人创意和动手能力制作出来的产品。","blindspot":"别人靠一双手搓出商品，你却连自己的手工技能都还没解锁。"},{"category":"生活、消费与流行文化","number":90,"term":"大水理论/薄肌理论/大睡理论","description":"喝大水、睡大觉、练薄肌‌并称年轻人“极简健康三件套”","blindspot":"这三套理论都没听过，看来你的互联网健身与生活哲学课程旷课了。"},{"category":"网络热点与梗文化","number":91,"term":"嘉豪","description":"2026网络流行称呼，通常指代一种具有反差感、接地气或略带喜剧色彩的男性形象。","blindspot":"别人已经在用这个名字玩梗，你却还在通讯录里寻找嘉豪本人。"},{"category":"网络热点与梗文化","number":92,"term":"奶蛙","description":"AI生成奶龙时“翻车”产出的怪异黄色生物，因魔性狂笑被当作抽象整活素材。","blindspot":"互联网又出现了新物种，你却还在认真思考它到底是不是青蛙。"},{"category":"网络热点与梗文化","number":93,"term":"中国人能飞","description":"说唱歌手揽佬的洗脑歌词，后被二创用于各种“起飞”场景，成为带有调侃意味的“飞学”梗。","blindspot":"别人已经把想象力开到天上了，你却还在老老实实坐飞机。"},{"category":"网络热点与梗文化","number":94,"term":"我的刀盾","description":"该梗常与“比比拉布”连用，成为短视频“抽象圣经”组合 ，并衍生出“刀盾狗”虚拟形象及系列短视频","blindspot":"这句互联网暗号你都没接住，看来你的热梗防御系统还没升级。"},{"category":"网络热点与梗文化","number":95,"term":"不烧心","description":"出自AI市井短剧，本指食物下肚舒服，引申为“靠谱、不踩雷、让人安心”。","blindspot":"别人已经掌握了新的表达方式，你却还在认真研究到底什么东西不烧心。"},{"category":"网络热点与梗文化","number":96,"term":"大结果","description":"原本是婚恋成功学话术，指通过关系实现阶层跃迁；后被网友解构，用来戏谑任何“微小而确定的收获”。","blindspot":"别人已经开始讨论这个新词，你却还不知道这个果到底有多大。"},{"category":"网络热点与梗文化","number":97,"term":"AI娘","description":"以deepseek蓝色大肥鱼为代表的ai产品虚拟娘化形象","blindspot":"AI都开始有自己的二次元形象了，你却还在把AI当成一个聊天框。"},{"category":"网络热点与梗文化","number":98,"term":"雪山救狐","description":"用AI对“书生救白狐”的经典报恩故事进行荒诞改编，核心笑点是“被救的不是狐狸，是酱板鸭”。","blindspot":"这段故事都成为网络话题了，你却还没弄明白雪山上究竟发生了什么。"},{"category":"网络热点与梗文化","number":99,"term":"爱你老己","description":"源自游戏台词的戏仿，把“自己”称作“老己”，用一种老友般的亲昵口吻提醒自己善待自我。","blindspot":"别人已经学会好好爱自己，你却还在给自己安排加班。"},{"category":"网络热点与梗文化","number":100,"term":"月薪猫","description":"2026年6月在网络出圈的原创手绘猫咪表情包热梗，原型为博主饲养的布偶猫与流浪橘猫","blindspot":"别人已经拥有了月薪猫，你却还在羡慕隔壁工位的猫。"}];
+
+</script>
+<!-- 人格图片与离线海报 -->
+<script>
+// Portraits use the WebP files. Local file URLs need an origin-clean
+// copy for canvas export in browsers that isolate files from one another.
+const SurfArt = (() => {
+  const portrait = name => "images/" + encodeURIComponent(name) + ".webp";
+  let localCache;
+
+  function loadLocalCache() {
+    if (!localCache) {
+      localCache = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "images/offline.js";
+        script.onload = () => resolve(window.SURF_OFFLINE);
+        script.onerror = () => reject(new Error("无法加载本地海报图片"));
+        document.head.append(script);
+      });
+    }
+    return localCache;
+  }
+
+  async function forCanvas(name) {
+    if (location.protocol !== "file:") return portrait(name);
+    const images = await loadLocalCache();
+    return images[name];
+  }
+
+  return { portrait, forCanvas };
+})();
+
+</script>
+<!-- 海报排版 -->
+<script>
+// The same 1080 × 1800 artwork is used on the landing page and in the final PNG.
+const SurfPoster = (() => {
+  const palettes = {
+    charcoal: ["#252525", "#171717", "#ffd9a3"],
+    navy: ["#1a284a", "#101d39", "#ffce76"],
+    forest: ["#0f483c", "#08352c", "#f7c88b"],
+    hidden: ["#482340", "#30182f", "#ffda8d"]
+  };
+  const answers = ["#96979e", "#8fb8ff", "#ffbf58", "#58d4a0"];
+  const font = 'Arial, "PingFang SC", "Microsoft YaHei", sans-serif';
+
+  function draw(data, art) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1800;
+    const c = canvas.getContext("2d");
+    const {profile, top} = data;
+    const palette = profile.persona !== top.persona ? "hidden" :
+      "TEP".includes(top.code) ? "navy" : "SLHD".includes(top.code) ? "forest" : "charcoal";
+    const [bg, panel, accent] = palettes[palette];
+    const white = "#fffcf5", soft = "#ffffffc2";
+    function box(x, y, w, h, r, color) {
+      c.fillStyle = color;
+      c.beginPath();
+      c.roundRect(x, y, w, h, r);
+      c.fill();
+    }
+    function label(value, x, y, size, weight = 600, color = white, align = "left", width = 980) {
+      c.font = weight + " " + size + "px " + font;
+      c.textAlign = align;
+      c.textBaseline = "middle";
+      c.fillStyle = color;
+      c.fillText(value, x, y, width);
+    }
+    box(0, 0, 1080, 1800, 0, bg);
+    box(673, -395, 830, 830, 415, "#ffffff0c");
+    box(824, -196, 550, 550, 275, "#ffffff0a");
+    label("100surf", 54, 80, 52, 800);
+    box(266, 79, 464, 2, 0, "#ffffff66");
+    label("2026 年度认知报告", 1024, 80, 29, 600, white, "right");
+    label(profile.reason, 56, 166, 29, 600, accent);
+    label((profile.icon || "") + profile.persona, 51, 247, 74, 900, white, "left", 590);
+    label("年度人格编号", 1024, 170, 27, 600, soft, "right");
+    label(data.code, 1024, 249, 51, 800, accent, "right", 355);
+    box(54, 323, 504, 838, 28, panel);
+    c.save();
+    box(54, 323, 504, 630, 28, panel);
+    c.clip();
+    c.imageSmoothingQuality = "high";
+    c.drawImage(art, 54, 323, 504, 630);
+    c.restore();
+    label(data.total.toFixed(1), 81, 1034, 100, 800);
+    label("/ 100", 523, 1050, 36, 600, soft, "right");
+    label(data.band.title.replace(/^2026\s*年度?/, ""), 83, 1116, 34, 700, white, "left", 445);
+    box(579, 323, 447, 838, 28, panel);
+    label("十大领域得分", 604, 379, 32);
+    label("满分 10", 997, 379, 23, 400, soft, "right");
+    data.ranked.forEach((f, i) => {
+      const y = 459 + i * 71;
+      box(604, y - 22, 43, 43, 11, f.color);
+      label(f.code, 625, y + 1, 28, 800, "#15171b", "center");
+      label(f.short, 661, y, 28, 600, white, "left", 125);
+      box(796, y - 6, 124, 12, 6, "#ffffff22");
+      if (f.score) box(796, y - 6, 12.4 * f.score, 12, 6, f.color);
+      label(f.score.toFixed(1), 997, y, 28, 700, white, "right");
+    });
+    box(54, 1184, 490, 395, 28, panel);
+    box(566, 1184, 460, 395, 28, panel);
+    label("认知分布", 84, 1241, 32);
+    let offset = 84;
+    data.counts.forEach(({count}, i) => {
+      if (count) box(offset, 1293, 4.3 * count, 22, 0, answers[i]);
+      offset += 4.3 * count;
+    });
+    data.counts.forEach(({label: text, count}, i) => {
+      const y = 1360 + i * 55;
+      box(86, y - 11, 22, 22, 5, answers[i]);
+      label(text, 130, y, 28);
+      label(count + " 个", 510, y, 28, 600, white, "right");
+    });
+    label("百词足迹", 596, 1241, 32);
+    label("100 → 1", 994, 1241, 24, 500, soft, "right");
+    data.cells.forEach((choice, i) => box(597 + (i % 10) * 40, 1294 + Math.floor(i / 10) * 26, 34, 20, 4, answers[choice]));
+    // Reserve up to three lines without leaving punctuation at the start of a line.
+    const lines = [];
+    let line = "";
+    c.font = "500 32px " + font;
+    for (const token of profile.description.match(/[\w-]+|./gu)) {
+      if (c.measureText(line + token).width > 940 && !/[，。！？、…]/.test(token)) {
+        lines.push(line);
+        line = "";
+      }
+      line += token;
+    }
+    lines.push(line);
+    lines.forEach((text, i) => label(text, 54, 1684 + (i - (lines.length - 1) / 2) * 50, 32, 500, white, "left", 972));
+    return canvas.toDataURL("image/png");
+  }
+  async function render(data) {
+    const art = new Image();
+    art.src = await SurfArt.forCanvas(data.profile.persona);
+    await art.decode();
+    return draw(data, art);
+  }
+  return { render, answers };
+})();
+
+</script>
+<!-- 问卷与报告 -->
+<script>
+(() => {
+  const fieldMeta = [
+    { name: "国家大事与国际局势", code: "P", english: "POLITICS", persona: "见证虾", description: "虾在家中坐，天下眼中看，虽然没有参与国际局势，但全球历史性时刻你是一个没少见证。" },
+    { name: "经济产业", code: "E", english: "ECONOMY", persona: "掘金鼠", description: "像仓鼠囤粮一样疯狂囤积财经知识，虽然不一定实现了财富自由，但已经实现了财富资讯自由。" },
+    { name: "AI与科技", code: "T", english: "TECHNOLOGY", persona: "赛博猫", description: "九条命，八条献给科技革命，一条留着等待AI更新，恨不得连自己的猫粮都用算法生成。" },
+    { name: "文旅体育", code: "S", english: "SPORTS & TRAVEL", persona: "撒欢鹿", description: "世界就是你的撒欢场，哪里有美景就往哪里蹦，哪里有赛事就往哪里窜，主打一个鹿过全世界。" },
+    { name: "社会热点", code: "H", english: "HOT SOCIAL ISSUES", persona: "吃瓜猹", description: "别人家的瓜田是农作物种植基地，你的瓜田是全年无休的社会热点自助餐厅，永远奔赴吃瓜第一线。" },
+    { name: "文娱作品", code: "C", english: "CULTURE & ENTERTAINMENT", persona: "观影鸮", description: "白天潜伏在人类社会，晚上瞪着两只大眼睛疯狂补剧，精神食粮的摄入量远超实际睡眠量。" },
+    { name: "话题人物", code: "F", english: "FIGURES", persona: "挖掘鸡", description: "哪里有话题人物就往哪里刨，从商业大佬到网络红人，互联网就没有你刨不出来的人物档案。" },
+    { name: "天灾人祸", code: "D", english: "DISASTERS", persona: "搬家蚁", description: "别的蚂蚁靠触角感知危险，你靠新闻感知世界，天气、地质、安全资讯统统纳入自己的搬家预警系统。" },
+    { name: "生活、消费与流行文化", code: "L", english: "LIFESTYLE", persona: "欢乐马", description: "不做生活的牛马，只做快乐的欢乐马，哪里有好吃的、好玩的、新鲜的，哪里就有你撒开蹄子的身影。" },
+    { name: "网络热点与梗文化", code: "M", english: "MEMES", persona: "冲浪豚", description: "别人上网需要连接Wi-Fi，你上网属于回归自然栖息地，热梗是你的语言，抽象是你的母语。" },
+  ];
+  const hidden = {
+    zero: {
+      persona: "验证马·出厂形态", reason: "隐藏形态 · 总分 0 分",
+      description: "验证一下2026你有没有马……鉴定为没有。整整100个年度热点，竟然没有一个能闯入你的知识领地，你不是互联网的漏网之鱼，你是互联网从未捕获过的神秘物种。"
+    },
+    perfect: {
+      persona: "验证马·满级形态", reason: "隐藏形态 · 总分 100 分",
+      description: "整整100个年度热点，你居然全部深度认知，系统严重怀疑你不是在使用互联网，而是互联网正在使用你。"
+    },
+    tied: {
+      persona: "鹅腿鸭", icon: "🦆 ", reason: "隐藏人格 · 多个领域并列第一",
+      description: "别的动物只有一门看家本领，你却一条鸭腿踏进这个领域，一条鹅腿迈进那个领域，连系统都不知道该把你归进哪个物种，只能恭喜你成功解锁跨界隐藏款！"
+    }
+  };
+
+  function resolvePersona(total, ranked) {
+    // Both endpoints are also ten-way ties.
+    if (total === 0) return hidden.zero;
+    if (total === 100) return hidden.perfect;
+    const [first, second] = ranked;
+    if (first.score === second.score) return hidden.tied;
+    return { persona: first.persona, description: first.description, reason: "最高分领域 · " + first.name };
+  }
+  const options = [
+    { label: "闻所未闻", score: 0 },
+    { label: "单纯听过", score: 0.6 },
+    { label: "有所了解", score: 0.8 },
+    { label: "深度认知", score: 1 },
+  ];
+  const scoreBands = [
+    { min: 90, title: "2026 年度热点人形百科", description: "你不是在浏览互联网，你就是互联网本身！2026年的风吹草动都逃不过你的眼睛。从科技前沿到社会热点，从流行文化到产业变革，你不仅知道发生了什么，还能说出个一二三。建议各大媒体直接把你的脑子接入新闻数据库。" },
+    { min: 80, title: "2026 年首席情报官", description: "热点雷达全天候在线，热搜还没发酵，你已经开始分析背后的产业逻辑了。无论是科技突破还是娱乐八卦，你基本都能接上话。虽然偶尔也有知识盲区，但在朋友圈里，你绝对属于那个负责解释新闻的人。" },
+    { min: 70, title: "2026 年热点现场常驻嘉宾", description: "你的互联网生活相当充实，大部分年度热点都能叫出名字，遇到熟悉的话题还能聊上几句。偶尔会有几个陌生词汇让你陷入沉思，但问题不大，毕竟你不是搜索引擎，也没必要什么都知道。" },
+    { min: 60, title: "2026 年热搜熟面孔", description: "你和2026年的热点保持着若即若离的关系：大新闻基本听说过，小新闻偶尔刷到过，至于背后的门道嘛……那就要看当天有没有兴趣了。属于消息灵通，但不一定深入的实用主义冲浪选手。" },
+    { min: 40, title: "2026 年热搜路过型选手", description: "你似乎知道很多事情，但仔细一问，又好像没那么多。部分关键词在你的脑海里留下了模糊印象，剩下的全靠上下文猜测。互联网很热闹，但你选择偶尔围观，主打一个不争不抢。" },
+    { min: 20, title: "2026 年失联人口", description: "恭喜你，成功避开了2026年相当一部分热点！别人讨论得热火朝天，你在旁边默默搜索关键词；别人已经开始复盘，你还在加载背景知识。不是你跟不上时代，而是时代更新得实在太快了。" },
+    { min: 10, title: "2026 年新手村村民", description: "你和2026年的热点之间，仿佛隔着一条数字鸿沟。许多关键词第一次见面，甚至有些词看起来像是随机生成的密码。不过别担心，至少这100道题让你成功认识了一批新朋友。" },
+    { min: 0, title: "2026 年之外的神秘生物", description: "你究竟是怎么生活在2026年的？热点与你无关，热搜与你无缘，互联网仿佛只是你手机里的一个摆设。别人在追赶时代，你直接跳出了时代。建议保持这份淡定，毕竟整个互联网都没有你的烦恼多。" },
+  ];
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const escapeHtml = text => String(text).replace(/[&<>"']/g, ch =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+  const icon = id => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
+  const colors = ["#92b9fc","#56dbc1","#ffbe64","#bd9afe","#81cbe6","#80d799","#f697ac","#ff9366","#f9d66d","#ee98da"];
+  const short = ["国际局势","经济产业","AI与科技","文旅体育","社会热点","文娱作品","话题人物","天灾人祸","生活消费","网络热梗"];
+  const fields = fieldMeta.map((field, i) => ({
+    ...field, index: i, color: colors[i], short: short[i],
+    items: window.KEYWORDS.filter(q => q.category === field.name).sort((a,b) => b.number - a.number)
+  })).reverse();
+  const questions = fields.flatMap(f => f.items);
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const storageKey = "surf100-v2";
+  const answers = new Map();
+  let page = 0, finished = false, selectedBlind = [], posterUrl = "";
+  let slide = 0, timer, toastTimer;
+  const dialog = $("#example");
+
+  function save() {
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify({page, answers:[...answers], finished, selectedBlind}));
+    } catch { /* Continue in memory when storage is disabled. */ }
+  }
+  function restore() {
+    try {
+      const state = JSON.parse(sessionStorage.getItem(storageKey));
+      if (!state) return;
+      for (const [id, score] of state.answers) {
+        if (Number.isInteger(id) && id >= 1 && id <= 100 && options.some(o => o.score === score)) answers.set(id, score);
+      }
+      while (page < Math.min(state.page, 9) && fields[page].items.every(q => answers.has(q.number))) page++;
+      finished = state.finished && answers.size === 100;
+      selectedBlind = state.selectedBlind || [];
+    } catch { answers.clear(); }
+  }
+  function theme(dark) {
+    document.documentElement.classList.toggle("dark", dark);
+    $("#theme").setAttribute("aria-label", dark ? "切换到浅色模式" : "切换到深色模式");
+    $("#theme use").setAttribute("href", dark ? "#sun" : "#moon");
+    $('meta[name="theme-color"]').content = dark ? "#181917" : "#f4f1e9";
+    try { localStorage.setItem("surf-dark", String(dark)); } catch {}
+  }
+  function menu(open) {
+    $(".mast").classList.toggle("open", open);
+    $(".menu").setAttribute("aria-expanded", String(open));
+    $(".menu").setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
+  }
+  function show(view) {
+    menu(false);
+    document.body.dataset.view = view;
+    for (const id of ["home", "quiz", "report"]) $("#" + id).hidden = view !== id;
+    const label = finished ? "查看我的报告" : answers.size ? "继续测试" : "开始测试";
+    $("#goLabel").textContent = label;
+    $(".nav-start span").textContent = finished ? "我的报告" : answers.size ? "继续" : "开始";
+    $("#faq .pill").innerHTML = label + icon("arrow");
+    $("#resume").textContent = answers.size ? "已答 " + answers.size + " 题" : "共 10 页";
+    window.scrollTo({top:0, behavior:"instant"});
+    scheduleSlide();
+  }
+  function notify(message) {
+    $("#toast").textContent = message;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $("#toast").textContent = "", 2400);
+  }
+  function reveal(root) {
+    const nodes = $$(".reveal", root);
+    if (!("IntersectionObserver" in window) || motion.matches) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove("waiting");
+        observer.unobserve(entry.target);
+      });
+    }, {rootMargin:"0px 0px 24px"});
+    nodes.forEach(el => { el.classList.add("waiting"); observer.observe(el); });
+  }
+
+  function result(values) {
+    const ranked = fields.map(f => ({
+      ...f, score: f.items.reduce((s,q) => s + Math.round(values.get(q.number) * 10), 0) / 10
+    })).sort((a,b) => b.score - a.score || a.index - b.index);
+    const total = Math.round(ranked.reduce((s,f) => s + f.score, 0) * 10) / 10;
+    const cells = questions.map(q => options.findIndex(o => o.score === values.get(q.number)));
+    const counts = options.map((o,i) => ({...o, count:cells.filter(v => v === i).length}));
+    const band = scoreBands.find(b => total >= b.min);
+    const top = ranked[0], code = ranked.slice(0,4).map(f => f.code).join("") + "-2026";
+    const profile = resolvePersona(total, ranked);
+    return {ranked, total, top, profile, band, code, cells, counts};
+  }
+  function sample(order, variant) {
+    const values = new Map();
+    const patterns = ["3333333332","3332333332","3232323332","2332323222","2222322232","3322132212","2122232221","2321322021","1222031212","1020212211"];
+    fields.forEach(f => f.items.forEach((q,i) => {
+      const rank = order.indexOf(f.code);
+      let level = Number(patterns[rank][i]);
+      if (variant === 1 && (rank === 0 || level < 2)) level++;
+      if (variant === 2 && rank > 2 && i % 3 === 0) level = 0;
+      values.set(q.number, options[Math.min(3,level)].score);
+    }));
+    return result(values);
+  }
+  const examples = ["MSHCLTFEPD", "TEPMFHSLDC", "SLCHMFETDP"].map(sample);
+  const posters = examples.map(data => SurfPoster.render(data));
+  function scheduleSlide() {
+    clearInterval(timer);
+    if (motion.matches || dialog.open || document.hidden || document.body.dataset.view !== "home") return;
+    timer = setInterval(() => {
+      if (!$("#deck").matches(":hover, :focus-within") && !$("#dots").matches(":focus-within")) flip(slide + 1);
+    }, 5500);
+  }
+  function flip(index) {
+    slide = (index + 3) % 3;
+    $$(".sheet").forEach((el,i) => {
+      el.dataset.slot = (i - slide + 3) % 3;
+      el.tabIndex = i === slide ? 0 : -1;
+      el.setAttribute("aria-hidden", String(i !== slide));
+    });
+    $$("#dots button").forEach((el,i) => el.setAttribute("aria-pressed", String(i === slide)));
+  }
+  function landing() {
+    $(".swatches").innerHTML = colors.slice(0,5).map(c => '<i style="background:'+c+'"></i>').join("");
+    $("#fieldGrid").innerHTML = fields.map(f => `<article><b style="background:${f.color}">${f.code}</b><div><h3>${f.name}</h3><p>${f.items.slice(-2).reverse().map(q => escapeHtml(q.term)).join("、")}</p></div></article>`).join("");
+    examples.forEach((data,i) => {
+      const card = document.createElement("button");
+      card.className = "sheet";
+      card.dataset.action = "example";
+      card.setAttribute("aria-label", "放大查看" + data.profile.persona + "报告示例");
+      const img = new Image();
+      img.alt = data.profile.persona;
+      card.append(img);
+      $("#deck").append(card);
+      posters[i].then(src => img.src = src).catch(() => card.textContent = data.profile.persona);
+      const dot = document.createElement("button");
+      dot.setAttribute("aria-label", "显示第" + (i + 1) + "个示例");
+      dot.onclick = () => { flip(i); scheduleSlide(); };
+      $("#dots").append(dot);
+    });
+    let x, y, swiped = false;
+    const deck = $("#deck");
+    deck.addEventListener("touchstart", e => {
+      x = e.touches[0].clientX; y = e.touches[0].clientY; swiped = false; clearInterval(timer);
+    }, {passive:true});
+    deck.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - x;
+      if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - y)) {
+        swiped = true;
+        flip(slide + (dx < 0 ? 1 : -1));
+      }
+      scheduleSlide();
+    });
+    deck.addEventListener("click", e => { if (swiped && e.detail) e.stopPropagation(); swiped = false; });
+    deck.addEventListener("touchcancel", scheduleSlide);
+    document.addEventListener("visibilitychange", scheduleSlide);
+    motion.addEventListener("change", scheduleSlide);
+    flip(0);
+    reveal($("#home"));
+  }
+  function quiz() {
+    show("quiz");
+    $("#questionList").style.paddingBottom = "";
+    const f = fields[page];
+    $("#pageCode").textContent = "第 " + (page + 1) + " / 10 页";
+    $("#fieldTitle").innerHTML = `<span style="background:${f.color}">${f.code}</span>${f.name}`;
+    $("#questionList").innerHTML = f.items.map(q => `<article class="question-card" data-question="${q.number}">
+      <h2><small>${q.number}</small>${escapeHtml(q.term)}</h2>
+      <p>${escapeHtml(q.description)}</p>
+      <div class="options" role="radiogroup" aria-label="${escapeHtml(q.term)}">
+        ${options.map(o => `<button role="radio" class="option" aria-checked="${answers.get(q.number) === o.score}" data-score="${o.score}">
+          <i></i>${o.label}</button>`).join("")}
+      </div>
+    </article>`).join("");
+    $("#prevButton").disabled = page === 0;
+    $("#nextButton span").textContent = page === 9 ? "生成报告" : "下一页";
+    update();
+    $("#fieldTitle").focus({preventScroll:true});
+  }
+  function update() {
+    const n = fields[page].items.filter(q => answers.has(q.number)).length;
+    $("#progressCount").textContent = "已答 " + answers.size + " / 100";
+    $("#stepDots").setAttribute("aria-valuenow", answers.size);
+    $("#stepDots").innerHTML = fields.map(f => {
+      const percent = f.items.filter(q => answers.has(q.number)).length * 10;
+      return `<i style="--width:${percent}%"></i>`;
+    }).join("");
+    $("#pageHint").textContent = n === 10 ? "本页已完成" : "还差 " + (10 - n) + " 题";
+    $("#pageHint").disabled = n === 10;
+    $("#nextButton").classList.toggle("incomplete", n < 10);
+    save();
+  }
+  function slideToNextQuestion(card) {
+    const next = card.nextElementSibling;
+    if (!next) return;
+
+    // Align the answer rows even when the two descriptions wrap differently.
+    const currentTop = $(".options", card).getBoundingClientRect().top;
+    const options = $(".options", next).getBoundingClientRect();
+    const topLimit = $(".progress").getBoundingClientRect().bottom + 8;
+    const bottomLimit = $(".controls").getBoundingClientRect().top - 8;
+    const targetTop = Math.min(currentTop, bottomLimit - options.height);
+    const distance = Math.min(options.top - targetTop, next.getBoundingClientRect().top - topLimit);
+    if (distance <= 0) return;
+
+    // Create only the extra scroll room needed near the end of this page.
+    const list = $("#questionList");
+    const remaining = $("#quiz").getBoundingClientRect().bottom - window.innerHeight;
+    if (remaining < distance) {
+      const padding = parseFloat(getComputedStyle(list).paddingBottom);
+      list.style.paddingBottom = Math.ceil(padding + distance - remaining) + "px";
+    }
+    window.scrollBy({top: distance, behavior: motion.matches ? "instant" : "smooth"});
+  }
+  function move(direction) {
+    const missing = fields[page].items.find(q => !answers.has(q.number));
+    if (direction > 0 && missing) {
+      const el = $('[data-question="' + missing.number + '"]');
+      el.scrollIntoView({block:"center", behavior:motion.matches ? "instant" : "smooth"});
+      el.classList.add("missing");
+      $(".option",el).focus({preventScroll:true});
+      notify("第 " + missing.number + " 题还没有选");
+      return;
+    }
+    if (direction > 0 && page === 9) {
+      finished = true;
+      selectedBlind = pickBlind();
+      save();
+      report();
+      return;
+    }
+    page = Math.max(0,page + direction);
+    quiz();
+  }
+  function randomize(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i],copy[j]] = [copy[j],copy[i]];
+    }
+    return copy;
+  }
+  function pickBlind() {
+    const groups = randomize(fields).map(f => randomize(f.items.filter(q => answers.get(q.number) === 0)));
+    const chosen = groups.flatMap(group => group.slice(0,1));
+    return chosen.concat(randomize(groups.flatMap(group => group.slice(1)))).slice(0,5).map(q => q.number);
+  }
+  function analysis(data) {
+    const {ranked,top,counts} = data, low = ranked[9];
+    const spread = top.score - low.score;
+    const ties = ranked.filter(f => f.score === top.score);
+    if (!spread) return "十个领域都得了 " + top.score.toFixed(1) + " 分。人格编号取题库中排在前四位的领域。";
+    const lead = ties.length > 1 ? ties.length + " 个领域并列第一，最高分是 " + top.score.toFixed(1) + " 分。" :
+      "你在「" + top.name + "」拿到了 " + top.score.toFixed(1) + " 分，比第二名「" + ranked[1].name + "」多 " + (top.score - ranked[1].score).toFixed(1) + " 分。";
+    const detail = spread <= 1.5 ? "十个领域的分差只有 " + spread.toFixed(1) + " 分，你的关注面相当均衡。" :
+      "「" + low.name + "」和最高分相差 " + spread.toFixed(1) + " 分。";
+    return lead + detail + "这 100 个词里，有 " + (counts[2].count + counts[3].count) + " 个你至少有所了解。";
+  }
+  function report() {
+    const data = result(answers);
+    const {profile,band,ranked,counts,code,total} = data;
+    const blind = selectedBlind.map(n => questions.find(q => q.number === n));
+    const root = $("#report");
+    root.innerHTML = `
+      <h1 tabindex="-1">你的 2026 年<br><em>百大热点关键词认知报告</em></h1>
+      <article class="panel summary">
+        <img class="portrait" alt="${profile.persona}" width="1122" height="1402">
+        <div><small>年度认知总分</small><div class="total">${total.toFixed(1)}<small> / 100</small></div>
+        <h2>${band.title}</h2></div>
+        <p>${band.description}</p>
+        <div class="counts">${counts.map((o,i) => `<div><i style="background:${SurfPoster.answers[i]}"></i>${o.label}<b>${o.count} 个</b></div>`).reverse().join("")}</div>
+      </article>
+      <article class="panel reveal">
+        <small>2026 年认知人格</small>
+        <h2 class="persona-name">${profile.icon || ""}${profile.persona}<span>${profile.reason}</span></h2>
+        <p>${profile.description}</p>
+        <div class="code">${code}</div>
+        <div class="letters">${ranked.slice(0,4).map(f => `<span><b style="background:${f.color}">${f.code}</b>${f.name}</span>`).join("")}</div>
+      </article>
+      <article class="panel reveal"><h2>十大领域得分排行</h2><p>${analysis(data)}</p>
+        <div class="ranks">${ranked.map((f,i) => `<div class="rank"><small>${String(i+1).padStart(2,"0")}</small><b>${f.name}</b>
+          <span>${f.score.toFixed(1)}<small> / 10</small></span><div class="bar"><i style="width:${f.score*10}%;--color:${f.color}"></i></div></div>`).join("")}</div>
+      </article>
+      <article class="panel reveal"><h2>年度知识盲区</h2>
+        <p>${blind.length ? "你选了 " + counts[0].count + " 次「闻所未闻」，来看看其中的 " + blind.length + " 个词。" : "这 100 个关键词，你至少都听过。这一栏可以交白卷了。"}</p>
+        ${blind.map(q => `<div class="blind"><small>${q.category}</small><h3>${escapeHtml(q.term)}</h3><p>${escapeHtml(q.blindspot)}</p></div>`).join("")}
+      </article>
+      <article class="panel reveal poster"><h2>2026 年度认知报告海报</h2><p>可以长按图片保存，也可以直接下载。</p>
+        <img alt="${profile.persona} · ${total.toFixed(1)} 分 · ${code}" width="1080" height="1800">
+        <button class="pill" data-action="download" disabled>下载海报${icon("download")}</button>
+      </article>
+      <div class="end"><button data-action="print">打印报告</button><button data-action="restart">重新测试</button></div>`;
+    $(".portrait",root).src = SurfArt.portrait(profile.persona);
+    show("report");
+    $("h1",root).focus({preventScroll:true});
+    reveal(root);
+    const img = $(".poster img",root);
+    SurfPoster.render(data).then(src => {
+      if (!img.isConnected) return;
+      posterUrl = src;
+      img.src = src;
+      const download = $('.poster button',root);
+      download.dataset.filename = `2026冲浪测试-${profile.persona}-${code}.png`;
+      download.disabled = false;
+    }).catch(() => notify("海报生成失败，请重新打开报告"));
+  }
+  async function example() {
+    clearInterval(timer);
+    const data = examples[slide];
+    const img = new Image();
+    img.alt = "报告示例 · " + data.profile.persona + " · " + data.total.toFixed(1) + " 分";
+    $("#exampleBody").replaceChildren(img);
+    dialog.showModal();
+    try { img.src = await posters[slide]; }
+    catch { dialog.close(); notify("暂时无法展示示例"); }
+  }
+
+  document.addEventListener("click", e => {
+    const button = e.target.closest("button");
+    const action = button?.dataset.action;
+    if (action !== "menu") menu(false);
+    if (button?.classList.contains("option")) {
+      const card = button.closest(".question-card");
+      answers.set(Number(card.dataset.question), Number(button.dataset.score));
+      $$(".option",card).forEach(el => el.setAttribute("aria-checked", String(el === button)));
+      card.classList.remove("missing");
+      update();
+      // Keyboard users keep focus on the current group while using arrow keys.
+      if (e.detail > 0) slideToNextQuestion(card);
+      return;
+    }
+    if (e.target === dialog) dialog.close();
+    switch (action) {
+      case "theme": theme(!document.documentElement.classList.contains("dark")); break;
+      case "menu": menu(!$(".mast").classList.contains("open")); break;
+      case "home": show("home"); break;
+      case "start": finished ? report() : quiz(); break;
+      case "prev": move(-1); break;
+      case "next": case "missing": move(1); break;
+      case "example": example(); break;
+      case "close": dialog.close(); break;
+      case "print": window.print(); break;
+      case "restart":
+        answers.clear(); page = 0; finished = false; selectedBlind = []; posterUrl = "";
+        $("#report").replaceChildren();
+        quiz();
+        break;
+      case "download": {
+        const link = document.createElement("a");
+        link.href = posterUrl;
+        link.download = button.dataset.filename;
+        link.click();
+        break;
+      }
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") menu(false);
+    if (!e.target.matches(".option")) return;
+    const keys = ["ArrowLeft","ArrowUp","ArrowRight","ArrowDown"];
+    if (!keys.includes(e.key)) return;
+    e.preventDefault();
+    const group = $$(".option",e.target.parentElement);
+    const next = group[(group.indexOf(e.target) + (keys.indexOf(e.key) < 2 ? 3 : 1)) % 4];
+    next.focus();
+    next.click();
+  });
+  dialog.addEventListener("close",scheduleSlide);
+  try { theme(localStorage.getItem("surf-dark") === "true"); } catch {}
+  restore();
+  landing();
+  show("home");
+})();
+
+</script>
+</body>
+</html>
